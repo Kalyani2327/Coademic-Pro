@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Sans", sans-serif;
+
+  --color-brand-red: #C00000;
+  --color-bg-light: #FFFFFF;
+  --color-surface-light: #F8FAFC;
+  --color-card-light: #FFFFFF;
+  
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94A3B8;
+
+  --shadow-red-glow: 0 0 30px rgba(192, 0, 0, 0.2);
+  --shadow-red-soft: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  body {
+    @apply text-text-primary font-sans antialiased;
+  }
+
+  h1 {
+    @apply text-[2.5rem] md:text-[4.5rem] font-bold leading-[1.1] tracking-[-0.02em];
+  }
+
+  h2 {
+    @apply text-[2.5rem] font-semibold;
+  }
+
+  h3 {
+    @apply text-[1.5rem] font-semibold;
+  }
+
+  p {
+    @apply text-[1rem] font-normal leading-[1.6];
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-[1200px] mx-auto px-6;
+  }
+
+  .section-padding {
+    @apply py-[60px] md:py-[120px];
+  }
+
+  .label-tag {
+    @apply text-[0.875rem] font-medium uppercase tracking-[0.05em];
+  }
+
+  .luxury-card {
+    @apply bg-white/70 backdrop-blur-md border border-slate-200 rounded-2xl p-8 transition-all duration-300 hover:border-brand-red/30 hover:shadow-red-soft;
+  }
+  
+  .btn-primary {
+    @apply bg-brand-red text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-semibold transition-all duration-300 hover:bg-brand-red/90 hover:shadow-red-glow active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-brand-red text-brand-red px-6 py-3 md:px-8 md:py-4 rounded-full font-semibold transition-all duration-300 hover:bg-brand-red/5 active:scale-95;
+  }
+}
